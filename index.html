@@ -1021,7 +1021,241 @@ footer {
 }
 
 
-  
+  /* ==========================================
+   ART LAB — RESEARCHERS AND ALUMNI
+========================================== */
+
+/* CURRENT RESEARCHERS */
+
+.art-current-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 24px 0 36px;
+}
+
+.art-team-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 42px 0 12px;
+  letter-spacing: -0.4px;
+}
+
+.art-team-intro {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+
+/* RESEARCH ALUMNI */
+
+.art-alumni {
+  margin: 42px 0 20px;
+  scroll-margin-top: 110px;
+}
+
+.alumni-year {
+  margin: 16px 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+}
+
+.alumni-year > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #f8fafc;
+  color: #115e59;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease;
+}
+
+.alumni-year > summary::-webkit-details-marker {
+  display: none;
+}
+
+.alumni-year > summary:hover {
+  background: #f0fdfa;
+}
+
+.alumni-year[open] > summary {
+  background: #f0fdfa;
+  border-bottom: 1px solid #dcefeb;
+}
+
+.alumni-arrow {
+  display: inline-block;
+  font-size: 16px;
+  color: #0f766e;
+  transition: transform 0.25s ease;
+}
+
+.alumni-year[open] .alumni-arrow {
+  transform: rotate(180deg);
+}
+
+
+/* TWO-COLUMN ALUMNI LAYOUT */
+
+.alumni-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: #e8eef0;
+}
+
+.alumni-member {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: #ffffff;
+  min-width: 0;
+  transition: background 0.25s ease;
+}
+
+.alumni-member:hover {
+  background: #f6fcfa;
+}
+
+
+/* CIRCULAR ALUMNI INITIALS */
+
+.alumni-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e0f2f1;
+  border: 1px solid #cce8e3;
+  color: #115e59;
+  font-size: 15px;
+  font-weight: 750;
+  transition: background 0.25s ease,
+              color 0.25s ease;
+}
+
+.alumni-member:hover .alumni-avatar {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+
+/* ALUMNI NAME AND RESEARCH AREA */
+
+.alumni-info {
+  min-width: 0;
+}
+
+.alumni-info h4 {
+  margin: 0 0 6px;
+  color: #17212b;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.alumni-info p {
+  margin: 0 0 6px;
+  color: #115e59;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.alumni-info span {
+  display: block;
+  color: #526174;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+
+/* GIF SIZE AND ALIGNMENT */
+
+.thesis-gif {
+  width: 100%;
+  max-width: 360px;
+  margin: 28px auto;
+  text-align: center;
+}
+
+.thesis-gif img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid #d5e7e3;
+  box-shadow: 0 8px 24px rgba(15,118,110,0.08);
+}
+
+.thesis-gif figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  font-style: italic;
+  color: #526174;
+  line-height: 1.6;
+}
+
+
+/* TABLET */
+
+@media (max-width: 950px) {
+
+  .art-current-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .alumni-list {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .art-current-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alumni-member {
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  .alumni-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .alumni-year > summary {
+    padding: 16px 18px;
+    font-size: 17px;
+  }
+
+  .thesis-gif {
+    max-width: 300px;
+  }
+
+}
 </style>
 
   
@@ -2058,7 +2292,7 @@ footer {
     <figure class="thesis-gif">
 
       <img
-        src="./art-lab-multi-agent-adventure-slow.gif"
+        src="./art-lab-multi-agent-adventure.gif"
         alt="Humorous illustration of multiple AI agents
              collaborating and investigating mistakes"
         width="508"
