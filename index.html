@@ -1256,6 +1256,63 @@ footer {
   }
 
 }
+
+  /* =====================================================
+   CURRENT RESEARCH DIRECTIONS
+   ===================================================== */
+
+#directions .grid {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 22px;
+}
+
+#directions .card {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  row-gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+#directions .card h3 {
+  margin: 0;
+  color: var(--primary-dark, #115e59);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+#directions .card p {
+  margin: 0;
+}
+
+#directions .question {
+  padding-top: 12px;
+  border-top: 1px solid var(--border, #e5e7eb);
+  color: var(--text, #111827);
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* Desktop layout */
+
+@media (min-width: 1081px) {
+
+  #directions .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @supports (grid-template-rows: subgrid) {
+
+    #directions .card {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+  }
+
+}
 </style>
 
   
@@ -1399,45 +1456,93 @@ footer {
     healthcare AI, and edge intelligence systems.
   </p>
 </section>
-<section id="directions">
 
-  <h2>Current Research Directions</h2>
+
+
+  
+<!-- =====================================================
+     CURRENT RESEARCH DIRECTIONS
+     ===================================================== -->
+
+<section id="directions" aria-labelledby="directions-title">
+
+  <h2 id="directions-title">Current Research Directions</h2>
 
   <p>
-    My current research agenda focuses on next-generation AI systems that can reason,
-    adapt, predict, and support human decision-making across complex real-world environments.
+    I study when AI agents should act, when they should seek more
+    evidence, and when they should defer to people. My students
+    and I explore these questions in cybersecurity, healthcare,
+    and multimodal search.
   </p>
 
   <div class="grid">
 
-    <div class="card">
-      <strong>Agentic AI and Autonomous Reasoning Systems</strong><br>
-      Designing AI systems capable of planning, coordinating tools, evaluating evidence,
-      and supporting complex decision-making workflows.
-    </div>
+    <!-- Research Direction 01 -->
 
-    <div class="card">
-      <strong>World Models and Predictive Intelligence</strong><br>
-      Developing AI systems that learn structured representations of environments,
-      anticipate future states, and reason over possible outcomes.
-    </div>
+    <article class="card">
 
-    <div class="card">
-      <strong>Large Language Models and Generative AI</strong><br>
-      Advancing reliable, interpretable, and domain-aware LLM systems for cybersecurity,
-      healthcare, information management, and real-world AI applications.
-    </div>
+      <h3>Evidence Sufficiency and Verification</h3>
 
-    <div class="card">
-      <strong>Human-Centered Multimodal AI</strong><br>
-      Building AI systems that integrate language, vision, and contextual understanding
-      while remaining transparent, responsible, and aligned with human needs.
-    </div>
+      <p class="question">
+        How can an AI agent tell what it has missed?
+      </p>
+
+      <p>
+        An answer can be accurate in every detail and still
+        leave out a critical fact. We develop tests that reveal
+        omissions and measure whether agents revise their
+        conclusions when the evidence changes.
+      </p>
+
+    </article>
+
+
+    <!-- Research Direction 02 -->
+
+    <article class="card">
+
+      <h3>
+        Failure Diagnosis and Recovery in Multi-Agent Systems
+      </h3>
+
+      <p class="question">
+        Where did an AI team go wrong, and can it recover?
+      </p>
+
+      <p>
+        We trace how errors spread as agents share information
+        and delegate tasks. By restoring a missing fact at a
+        specific step, we test whether the team can correct
+        its decision before it acts.
+      </p>
+
+    </article>
+
+
+    <!-- Research Direction 03 -->
+
+    <article class="card">
+
+      <h3>AI Agent Security and Human Oversight</h3>
+
+      <p class="question">
+        Whose instructions does an AI agent follow?
+      </p>
+
+      <p>
+        We study how misleading instructions in documents and
+        agent memory influence later actions. We test safeguards
+        that help agents respect the limits users set and
+        recognize when to ask for approval.
+      </p>
+
+    </article>
 
   </div>
 
 </section>
 
+<!-- END OF CURRENT RESEARCH DIRECTIONS -->
 
 
 
